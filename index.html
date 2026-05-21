@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>グリコじゃんけん</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ============ 画面①：タイトル ============ -->
+    <section id="screen-title" class="screen active">
+      <h1 class="title">グリコじゃんけん</h1>
+
+      <div class="char-intro">
+        <div class="char-card">
+          <img class="char-icon" data-character="player" alt="プレイヤー" src="" onerror="this.style.display='none'">
+          <div class="char-icon-fallback">🧑</div>
+          <p class="char-name">プレイヤー</p>
+        </div>
+        <div class="char-card">
+          <img class="char-icon" data-character="cpu1" alt="Sakura" src="" onerror="this.style.display='none'">
+          <div class="char-icon-fallback">🌸</div>
+          <p class="char-name">Sakura</p>
+        </div>
+        <div class="char-card">
+          <img class="char-icon" data-character="cpu2" alt="Yuri" src="" onerror="this.style.display='none'">
+          <div class="char-icon-fallback">🌿</div>
+          <p class="char-name">Yuri</p>
+        </div>
+      </div>
+
+      <button id="btn-start" class="primary-btn">ゲームスタート</button>
+
+      <div class="manual">
+        <h3 class="manual-title">📖 説明書</h3>
+        <p class="manual-text">
+          プレイヤー・Sakura・Yuriの3人で同時にじゃんけん！勝った人だけが前進できます。
+          グーで<strong>1歩</strong>、チョキで<strong>2歩</strong>、パーで<strong>3歩</strong>進み、
+          先に<strong>10歩</strong>到達した人が勝者です。あいこの時は誰も進めません。
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ 画面②：メイン対戦 ============ -->
+    <section id="screen-game" class="screen">
+      <div class="round-info">Round <span id="round-number">1</span></div>
+
+      <div class="rail-area">
+        <div class="rail-scale">
+          <span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span>
+        </div>
+
+        <div class="lane" data-character="player">
+          <div class="lane-label">
+            <span class="lane-icon">🧑</span>プレイヤー
+          </div>
+          <div class="rail">
+            <div class="rail-line"></div>
+            <div class="marker" id="marker-player">
+              <span class="marker-dot"></span>
+              <span class="step-num" id="step-player">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lane" data-character="cpu1">
+          <div class="lane-label">
+            <span class="lane-icon">🌸</span>Sakura
+          </div>
+          <div class="rail">
+            <div class="rail-line"></div>
+            <div class="marker" id="marker-cpu1">
+              <span class="marker-dot"></span>
+              <span class="step-num" id="step-cpu1">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lane" data-character="cpu2">
+          <div class="lane-label">
+            <span class="lane-icon">🌿</span>Yuri
+          </div>
+          <div class="rail">
+            <div class="rail-line"></div>
+            <div class="marker" id="marker-cpu2">
+              <span class="marker-dot"></span>
+              <span class="step-num" id="step-cpu2">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hands-display">
+        <div class="hand-slot">
+          <div class="hand-label">プレイヤー</div>
+          <div class="hand-icon" id="hand-player">？</div>
+        </div>
+        <div class="hand-slot">
+          <div class="hand-label">Sakura</div>
+          <div class="hand-icon" id="hand-cpu1">？</div>
+        </div>
+        <div class="hand-slot">
+          <div class="hand-label">Yuri</div>
+          <div class="hand-icon" id="hand-cpu2">？</div>
+        </div>
+      </div>
+
+      <div class="input-area">
+        <button class="hand-btn" data-hand="gu">✊</button>
+        <button class="hand-btn" data-hand="choki">✌️</button>
+        <button class="hand-btn" data-hand="pa">🖐️</button>
+      </div>
+
+      <div class="result-area" id="result-area"></div>
+    </section>
+
+    <!-- カウントダウン演出オーバーレイ -->
+    <div class="countdown-overlay" id="countdown-overlay">
+      <div class="countdown-text" id="countdown-text"></div>
+    </div>
+
+    <!-- ============ 画面③：結果発表 ============ -->
+    <section id="screen-result" class="screen">
+      <h2 class="result-title">結果発表</h2>
+      <ol id="ranking" class="ranking"></ol>
+      <button id="btn-restart" class="primary-btn">もう一度</button>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
