@@ -6,7 +6,10 @@
   <title>グリコじゃんけん</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-screen="title">
+  <!-- ミュートボタン（常に右上に表示） -->
+  <button id="btn-mute" class="mute-btn" aria-label="音を消す" title="音のON/OFF">🔊</button>
+
   <div id="app">
 
     <!-- ============ 画面①：タイトル ============ -->
@@ -15,18 +18,15 @@
 
       <div class="char-intro">
         <div class="char-card">
-          <img class="char-icon" data-character="player" alt="プレイヤー" src="" onerror="this.style.display='none'">
-          <div class="char-icon-fallback">🧑</div>
+          <img class="char-icon" data-character="player" alt="プレイヤー" src="images/char-player.png">
           <p class="char-name">プレイヤー</p>
         </div>
         <div class="char-card">
-          <img class="char-icon" data-character="cpu1" alt="Sakura" src="" onerror="this.style.display='none'">
-          <div class="char-icon-fallback">🌸</div>
+          <img class="char-icon" data-character="cpu1" alt="Sakura" src="images/char-sakura.png">
           <p class="char-name">Sakura</p>
         </div>
         <div class="char-card">
-          <img class="char-icon" data-character="cpu2" alt="Yuri" src="" onerror="this.style.display='none'">
-          <div class="char-icon-fallback">🌿</div>
+          <img class="char-icon" data-character="cpu2" alt="Yuri" src="images/char-yuri.png">
           <p class="char-name">Yuri</p>
         </div>
       </div>
@@ -39,6 +39,8 @@
           プレイヤー・Sakura・Yuriの3人で同時にじゃんけん！勝った人だけが前進できます。
           グーで<strong>1歩</strong>、チョキで<strong>2歩</strong>、パーで<strong>3歩</strong>進み、
           先に<strong>10歩</strong>到達した人が勝者です。あいこの時は誰も進めません。
+          <br><br>
+          ⚠️ <strong>5マス目</strong>にちょうど止まると<strong>1回お休み</strong>！
         </p>
       </div>
     </section>
@@ -54,12 +56,14 @@
 
         <div class="lane" data-character="player">
           <div class="lane-label">
-            <span class="lane-icon">🧑</span>プレイヤー
+            <img class="lane-icon-img" src="images/char-player.png" alt="プレイヤー">プレイヤー
           </div>
           <div class="rail">
             <div class="rail-line"></div>
+            <div class="special-tile">💤</div>
             <div class="marker" id="marker-player">
               <span class="marker-dot"></span>
+              <span class="skip-badge">💤</span>
               <span class="step-num" id="step-player">0</span>
             </div>
           </div>
@@ -67,12 +71,14 @@
 
         <div class="lane" data-character="cpu1">
           <div class="lane-label">
-            <span class="lane-icon">🌸</span>Sakura
+            <img class="lane-icon-img" src="images/char-sakura.png" alt="Sakura">Sakura
           </div>
           <div class="rail">
             <div class="rail-line"></div>
+            <div class="special-tile">💤</div>
             <div class="marker" id="marker-cpu1">
               <span class="marker-dot"></span>
+              <span class="skip-badge">💤</span>
               <span class="step-num" id="step-cpu1">0</span>
             </div>
           </div>
@@ -80,12 +86,14 @@
 
         <div class="lane" data-character="cpu2">
           <div class="lane-label">
-            <span class="lane-icon">🌿</span>Yuri
+            <img class="lane-icon-img" src="images/char-yuri.png" alt="Yuri">Yuri
           </div>
           <div class="rail">
             <div class="rail-line"></div>
+            <div class="special-tile">💤</div>
             <div class="marker" id="marker-cpu2">
               <span class="marker-dot"></span>
+              <span class="skip-badge">💤</span>
               <span class="step-num" id="step-cpu2">0</span>
             </div>
           </div>
@@ -107,10 +115,16 @@
         </div>
       </div>
 
-      <div class="input-area">
+      <div class="input-area" id="input-area">
         <button class="hand-btn" data-hand="gu">✊</button>
         <button class="hand-btn" data-hand="choki">✌️</button>
         <button class="hand-btn" data-hand="pa">🖐️</button>
+      </div>
+
+      <!-- プレイヤーがお休み時に表示する次へボタン -->
+      <div class="skip-area" id="skip-area" style="display: none;">
+        <div class="skip-message">あなたは休み中です（5マス目に止まりました）</div>
+        <button id="btn-next" class="primary-btn">次のラウンドへ</button>
       </div>
 
       <div class="result-area" id="result-area"></div>
@@ -124,6 +138,29 @@
     <!-- ============ 画面③：結果発表 ============ -->
     <section id="screen-result" class="screen">
       <h2 class="result-title">結果発表</h2>
+
+      <!-- 表彰台 -->
+      <div class="podium-area">
+        <div class="podium-slot" data-rank-pos="2" id="podium-2">
+          <div class="podium-character"></div>
+          <div class="podium-base">
+            <div class="podium-rank">2</div>
+          </div>
+        </div>
+        <div class="podium-slot" data-rank-pos="1" id="podium-1">
+          <div class="podium-character"></div>
+          <div class="podium-base">
+            <div class="podium-rank">1</div>
+          </div>
+        </div>
+        <div class="podium-slot" data-rank-pos="3" id="podium-3">
+          <div class="podium-character"></div>
+          <div class="podium-base">
+            <div class="podium-rank">3</div>
+          </div>
+        </div>
+      </div>
+
       <ol id="ranking" class="ranking"></ol>
       <button id="btn-restart" class="primary-btn">もう一度</button>
     </section>
